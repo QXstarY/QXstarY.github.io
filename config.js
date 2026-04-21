@@ -112,8 +112,8 @@ const config = {
             venue: "The IEEE International Conference on Ubiquitous Positioning, Indoor Navigation and Location-Based Services, <strong>UPINLBS</strong> 2025",
             abstract: "Monocular deformable visual simultaneous localization and mapping (V-SLAM) is increasingly used in minimally invasive surgery (MIS) endoscopic systems to provide dense 3D reconstruction and robust camera tracking for navigation and intra-operative guidance. However, in complex dynamic endoscopic scenes with strong soft-tissue deformation, weak textures, and specular highlights, conventional methods that rely on traditional sparse optical flow often yield unreliable correspondences, leading to tracking failures and degraded reconstruction accuracy. To address these challenges, RaftNR-SLAM is proposed as a non-rigid monocular V-SLAM framework that integrates deep-learning-based RAFT optical flow for short-term data association and introduces an adaptive thresholding strategy, driven by the motion patterns of map points, to manage the dynamic deformation graph. These designs provide more robust and accurate correspondence information and enable more coherent regularization between map points, thereby stabilizing tracking in highly dynamic, non-rigid environments. Experiments on multiple medical datasets show that RaftNR-SLAM consistently outperforms existing monocular deformable V-SLAM systems in both reconstruction accuracy and tracking stability, indicating its potential for advancing medical automation and image-guided interventions.",
             keywords: ["SLAM", "3D Deformable Reconstruction", "Non-Rigid System"],
-            isLink: false,
-            url: "#",
+            isLink: true,
+            url: "https://ieeexplore.ieee.org/abstract/document/11468416",
             image: "image/pub2.png", // 请替换为实际论文图片链接
             imageMode: "image"
         },
