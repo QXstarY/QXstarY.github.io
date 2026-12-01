@@ -92,24 +92,24 @@ const config = {
     // --- 论文发表 ---
     publications: [
         {
-            type: "In Progress",
-            typeClass: "tag-blue", // 标签颜色样式
-            title: "Latest Research Progress",
-            authors: "<strong>Qian Xingyu</strong>, et al.",
-            venue: "Updating in progress. Stay tuned...",
-            abstract: "More details will be updated soon as the project progresses.",
-            keywords: ["3D Vision", "Line Mapping"],
-            isLink: false, // 是否包含可跳转链接
-            url: "#",
-            image: "https://via.placeholder.com/340x224?text=Coming+Soon", // 占位图
-            imageMode: "abstract" // 'abstract' (显示动态几何图形) 或 'image' (显示具体图片)
+            type: "Conference Paper",
+            typeClass: "tag-purple",
+            title: "FoundLine: Closed-Loop 3D Line Mapping with Foundation-Model Priors",
+            authors: "<strong>Xingyu Qian</strong>, Hainan Cui, Mengqi Rong, Yabin Peng, Shuhan Shen",
+            venue: "The Forty-First AAAI Conference on Artificial Intelligence <strong>AAAI 2027</strong>",
+            abstract: "We address the problem of reconstructing 3D line segments and their associated 2D observation tracks from multi-view images with known camera poses. Existing proposal-based methods rely heavily on cross-view line matches and sparse 3D points, often missing valid 3D lines or reconstructing them inaccurately in weakly textured or low-parallax regions. We introduce FoundLine, a closed-loop framework that incorporates foundation-model priors into matching-based 3D line mapping. FoundLine first integrates monocular depth, surface normals, segmentation regions, and sparse points to construct multi-view-consistent plane priors. These priors provide complementary plane- and depth-induced line proposals, while geometric filtering and history-aware selection improve proposal reliability. The resulting initial line map is then fed back to refine the planar structure through prior-assisted plane reconstruction and joint point-line-plane optimization. Finally, the optimized planes and geometric associations are used to recover missing line structures and observations, which are fused with the optimized initial map. Experiments show that FoundLine substantially improves reconstruction completeness while maintaining competitive accuracy and stable multi-view support across different detectors and geometric priors.",
+            keywords: ["3D Vision", "Line Mapping", "Foundation Models"],
+            isLink: false,
+            url: "",
+            image: "image/pub3.png",
+            imageMode: "image"
         },
         {
             type: "Conference Paper",
             typeClass: "tag-purple",
             title: "RaftNR-SLAM: A Non-Rigid SLAM System Based on RAFT Optical Flow Estimation",
             authors: "<strong>Xingyu Qian</strong>, Hainan Cui, Shuhan Shen",
-            venue: "The IEEE International Conference on Ubiquitous Positioning, Indoor Navigation and Location-Based Services, <strong>UPINLBS</strong> 2025",
+            venue: "The IEEE International Conference on Ubiquitous Positioning, Indoor Navigation and Location-Based Services, <strong>UPINLBS 2025</strong>",
             abstract: "Monocular deformable visual simultaneous localization and mapping (V-SLAM) is increasingly used in minimally invasive surgery (MIS) endoscopic systems to provide dense 3D reconstruction and robust camera tracking for navigation and intra-operative guidance. However, in complex dynamic endoscopic scenes with strong soft-tissue deformation, weak textures, and specular highlights, conventional methods that rely on traditional sparse optical flow often yield unreliable correspondences, leading to tracking failures and degraded reconstruction accuracy. To address these challenges, RaftNR-SLAM is proposed as a non-rigid monocular V-SLAM framework that integrates deep-learning-based RAFT optical flow for short-term data association and introduces an adaptive thresholding strategy, driven by the motion patterns of map points, to manage the dynamic deformation graph. These designs provide more robust and accurate correspondence information and enable more coherent regularization between map points, thereby stabilizing tracking in highly dynamic, non-rigid environments. Experiments on multiple medical datasets show that RaftNR-SLAM consistently outperforms existing monocular deformable V-SLAM systems in both reconstruction accuracy and tracking stability, indicating its potential for advancing medical automation and image-guided interventions.",
             keywords: ["SLAM", "3D Deformable Reconstruction", "Non-Rigid System"],
             isLink: true,
