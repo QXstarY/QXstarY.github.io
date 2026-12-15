@@ -75,9 +75,9 @@ video {
 /* The five hit targets line up with the stage markers in the actual footage. */
 .steps {
   position: absolute;
-  top: 79.4%;
-  left: 3.78%;
-  width: 20.33%;
+  top: 78.8%;
+  left: 3.75%;
+  width: 17.917%;
   height: max(8%, 32px);
   transform: translateY(-50%);
   display: flex;
@@ -131,7 +131,7 @@ video {
 #motion.playing .pause { display: block; }
 
 /* Paper byline */
-.credits { text-align: center; padding: clamp(26px, 4.4vh, 52px) 24px 38px; }
+.credits { text-align: center; padding: clamp(26px, 4.4vh, 52px) 24px 32px; }
 .authors {
   display: flex;
   align-items: baseline;
@@ -193,24 +193,23 @@ summary::-webkit-details-marker { display: none; }
 
 /* Abstract. The small registration marks echo the corners of the banner. */
 .abstract {
-  width: min(52rem, 100% - clamp(40px, 10vw, 96px));
-  margin: clamp(10px, 1.1vw, 20px) auto 0;
-  padding-bottom: clamp(44px, 6vw, 88px);
+  width: min(60rem, 100% - clamp(32px, 8vw, 88px));
+  margin: 0 auto;
+  padding-bottom: clamp(28px, 3vw, 44px);
   color: #30455a;
-  font-size: clamp(1rem, .93rem + .22vw, 1.125rem);
-  line-height: 1.75;
-  letter-spacing: -.009em;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 .abstract, .abstract h2 { scroll-margin-top: 2rem; }
 .abstract h2 {
   display: flex;
   align-items: center;
-  gap: clamp(16px, 2.2vw, 30px);
+  gap: clamp(14px, 1.6vw, 22px);
   color: var(--ink);
-  margin-bottom: clamp(20px, 2vw, 28px);
-  font-size: clamp(1.65rem, 2.4vw, 2.15rem);
+  margin-bottom: 14px;
+  font-size: 1.5rem;
   line-height: 1.2;
-  letter-spacing: -.045em;
+  letter-spacing: -.035em;
 }
 .abstract h2::before, .abstract h2::after {
   content: "";
@@ -222,8 +221,8 @@ summary::-webkit-details-marker { display: none; }
     linear-gradient(var(--rule) 0 0) center / 100% 1px no-repeat;
 }
 .abstract h2::after { transform: scaleX(-1); }
-.abstract p { text-wrap: pretty; }
-.abstract p + p { margin-top: 1em; }
+.abstract p { text-align: justify; text-wrap: pretty; }
+.abstract p + p { margin-top: .625rem; }
 .abstract strong { color: var(--ink); }
 .wordmark { letter-spacing: -.045em; }
 .wordmark span { color: var(--rust); }
@@ -251,19 +250,13 @@ pre { background: var(--mist); padding: 18px; border-radius: 10px; white-space: 
   .hero { padding: 26px 0 18px; text-align: center; }
   .heading { position: relative; z-index: 1; }
   .venue { display: flex; justify-content: center; align-items: center; gap: 10px; font-weight: 700; font-size: .96rem; }
-  .venue span {
-    font: .875rem/1.05 ui-monospace, monospace;
-    text-transform: uppercase;
-    letter-spacing: .065em;
-    border-left: 1px solid #acbaca;
-    padding-left: 10px;
-    color: var(--text);
-  }
+  .abstract p { text-align: left; }
   h1 { margin-top: 17px; font-size: clamp(3.05rem, 13.8vw, 4.25rem); letter-spacing: -.068em; line-height: 1; }
   h1 > span:first-child { color: var(--accent); }
   .subtitle { display: block; color: var(--text); font-size: clamp(1.04rem, 4.8vw, 1.35rem); margin-top: 10px; line-height: 1.32; font-weight: 400; letter-spacing: -.028em; }
   .banner { width: 100%; max-width: min(490px, 58svh); margin-top: 9px; }
-  .visual { aspect-ratio: 7/5; mask-image: linear-gradient(transparent, #000 6% 94%, transparent); }
+  /* Crop just past the end of the desktop subtitle in the 2400 × 1000 film. */
+  .visual { aspect-ratio: 1.38; mask-image: linear-gradient(transparent, #000 6% 94%, transparent); }
   video { height: 100%; width: 100%; object-position: right center; }
   .controls { position: relative; padding: 0 54px; min-height: 47px; }
   .steps { width: min(100%, 220px); height: 30px; transform: none; margin: -6px auto 0; position: static; }

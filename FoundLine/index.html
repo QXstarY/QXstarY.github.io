@@ -19,41 +19,41 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="FoundLine: Closed-Loop 3D Line Mapping with Foundation-Model Priors">
   <meta property="og:description" content="AAAI 2027 · Xingyu Qian, Hainan Cui, Mengqi Rong, Yabin Peng and Shuhan Shen">
-  <meta property="og:image" content="https://qxstary.github.io/FoundLine/assets/FoundLine-Banner-v4.webp">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="500">
-  <meta property="og:image:alt" content="FoundLine plane priors for a 3D reconstruction of a barn">
+  <meta property="og:image" content="https://qxstary.github.io/FoundLine/assets/banner-v5/poster.webp">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1000">
+  <meta property="og:image:alt" content="FoundLine point cloud and planes for a 3D reconstruction of a barn">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/symbol.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="main.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="main.js?v=5" defer></script>
 </head>
 <body>
   <main>
     <header class="hero">
       <!-- The desktop video contains the title. Reflow it as live type on narrow screens. -->
       <div class="heading">
-        <p class="venue"><img src="assets/symbol.svg" width="23" height="27" alt="">AAAI 2027 <span>Main Track</span></p>
+        <p class="venue"><img src="assets/symbol.svg" width="23" height="27" alt="">AAAI 2027</p>
         <h1 aria-label="FoundLine: Closed-Loop 3D Line Mapping with Foundation-Model Priors">Found<span>Line</span><span class="visually-hidden">: </span><span class="subtitle">Closed-Loop 3D Line Mapping<br> with Foundation-Model Priors</span></h1>
       </div>
       <div class="banner">
         <div class="visual">
-          <video id="movie" width="1200" height="500" poster="assets/FoundLine-Banner-v4.webp"
-                 src="assets/FoundLine-Banner-v4.mp4" muted loop playsinline preload="metadata"
-                 aria-label="FoundLine reconstructs a barn in five stages, from 3D plane priors to the final line map.">
-            <img src="assets/FoundLine-Banner-v4.webp" alt="Plane priors for the barn scene">
+          <video id="movie" width="2400" height="1000" poster="assets/banner-v5/poster.webp"
+                 data-playlist="assets/banner-v5/index.m3u8" muted loop playsinline preload="metadata"
+                 aria-label="FoundLine reconstructs a barn in five stages, from a point cloud and planes to the final line map.">
+            <img src="assets/banner-v5/poster.webp" alt="Point cloud and planes for the barn scene">
           </video>
         </div>
         <div class="controls" hidden>
           <div class="steps" role="group" aria-label="Jump to a reconstruction stage">
-            <button type="button" aria-label="3D plane priors" aria-pressed="true" data-start="0" data-seek="0.6"></button>
-            <button type="button" aria-label="Initial line map" aria-pressed="false" data-start="1.6" data-seek="3.3"></button>
-            <button type="button" aria-label="Jointly optimized planes" aria-pressed="false" data-start="3.6" data-seek="5"></button>
-            <button type="button" aria-label="Line recovery" aria-pressed="false" data-start="5.6" data-seek="7.55"></button>
-            <button type="button" aria-label="Final line map" aria-pressed="false" data-start="8" data-seek="8.9"></button>
+            <button type="button" aria-label="Point cloud &amp; planes" aria-pressed="true" data-start="0" data-seek="0.6"></button>
+            <button type="button" aria-label="Initial line map" aria-pressed="false" data-start="1.61666" data-seek="3.3"></button>
+            <button type="button" aria-label="Joint optimization" aria-pressed="false" data-start="3.61666" data-seek="5"></button>
+            <button type="button" aria-label="Line augmentation" aria-pressed="false" data-start="5.61666" data-seek="7.55"></button>
+            <button type="button" aria-label="Final line map" aria-pressed="false" data-start="8.01666" data-seek="8.9"></button>
           </div>
-          <div class="stage" aria-hidden="true"><span id="number">01</span> <span id="stage">3D plane priors</span></div>
+          <div class="stage" aria-hidden="true"><span id="number">01</span> <span id="stage">Point cloud &amp; planes</span></div>
           <button type="button" id="motion" aria-controls="movie" aria-label="Play animation">
             <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 21 12 7 20Z"/></svg>
             <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
@@ -106,18 +106,14 @@
       <p>
         We address the problem of reconstructing 3D line segments and their associated 2D observation tracks from multi-view images with known camera poses.
         Existing proposal-based methods rely heavily on cross-view line matches and sparse 3D points, often missing valid 3D lines or reconstructing them inaccurately in weakly textured or low-parallax regions.
-      </p>
-      <p>
         We introduce <strong class="wordmark">Found<span>Line</span></strong>, a closed-loop framework that incorporates foundation-model priors into matching-based 3D line mapping.
-        FoundLine first integrates monocular depth, surface normals, segmentation regions, and sparse points to construct <strong>multi-view-consistent plane priors</strong>.
+        FoundLine first integrates monocular depth, surface normals, segmentation regions, and sparse points to construct multi-view-consistent plane priors.
         These priors provide complementary plane- and depth-induced line proposals, while geometric filtering and history-aware selection improve proposal reliability.
       </p>
       <p>
-        The resulting initial line map is then fed back to refine the planar structure through prior-assisted plane reconstruction and <strong>joint point-line-plane optimization</strong>.
-        Finally, the optimized planes and geometric associations are used to <strong>recover missing line structures and observations</strong>, which are fused with the optimized initial map.
-      </p>
-      <p>
-        Experiments show that FoundLine substantially <strong>improves reconstruction completeness</strong> while maintaining competitive accuracy and stable multi-view support across different detectors and geometric priors.
+        The resulting initial line map is then fed back to refine the planar structure through prior-assisted plane reconstruction and joint point-line-plane optimization.
+        Finally, the optimized planes and geometric associations are used to recover missing line structures and observations, which are fused with the optimized initial map.
+        Experiments show that FoundLine substantially improves reconstruction completeness while maintaining competitive accuracy and stable multi-view support across different detectors and geometric priors.
       </p>
     </section>
   </main>

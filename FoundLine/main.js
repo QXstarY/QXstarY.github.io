@@ -18,6 +18,49 @@ let paused = reduced.matches;
 let inView = true;
 let stageIndex = 0;
 
+// The banner is one silent H.264 track, split at keyframes without re-encoding.
+// Use native HLS where available. Otherwise stream the same local fMP4 parts.
+async function loadBanner() {
+  const playlist = new URL(movie.dataset.playlist, document.baseURI);
+  if (movie.canPlayType('application/vnd.apple.mpegurl')) {
+    movie.src = playlist.href;
+    return;
+  }
+
+  const request = async url => {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('Banner request failed (' + response.status + ')');
+    return response;
+  };
+  const manifest = await (await request(playlist)).text();
+  const init = manifest.match(/#EXT-X-MAP:URI="([^"]+)"/)[1];
+  const parts = [init, ...manifest.trim().split(/\r?\n/).filter(line => line && !line.startsWith('#'))];
+  const read = async part => (await request(new URL(part, playlist))).arrayBuffer();
+  const codec = 'video/mp4; codecs="avc1.640032"';
+  if (!window.MediaSource?.isTypeSupported(codec)) {
+    const data = await Promise.all(parts.map(read));
+    movie.src = URL.createObjectURL(new Blob(data, { type: 'video/mp4' }));
+    return;
+  }
+
+  const stream = new MediaSource();
+  const ready = new Promise(resolve => stream.addEventListener('sourceopen', resolve, { once: true }));
+  movie.src = URL.createObjectURL(stream);
+  await ready;
+  const buffer = stream.addSourceBuffer(codec);
+  stream.duration = 17;
+  for (const part of parts) {
+    const bytes = await read(part);
+    if (stream.readyState !== 'open') return;
+    await new Promise((resolve, reject) => {
+      buffer.addEventListener('updateend', resolve, { once: true });
+      buffer.addEventListener('error', reject, { once: true });
+      buffer.appendBuffer(bytes);
+    });
+  }
+  if (stream.readyState === 'open') stream.endOfStream();
+}
+
 function setPlayButton() {
   motion.classList.toggle('playing', !movie.paused);
   motion.title = movie.paused ? 'Play animation' : 'Pause animation';
@@ -25,6 +68,7 @@ function setPlayButton() {
 }
 
 function playIfVisible() {
+  if (!movie.hasAttribute('src')) return;
   if (paused || !inView || document.hidden || document.querySelector('dialog[open]')) {
     movie.pause();
   } else if (movie.paused) {
@@ -34,7 +78,7 @@ function playIfVisible() {
 
 // The final transition returns to the first stage 0.4 s before the loop ends.
 function syncStage() {
-  const current = movie.currentTime >= 16.6 ? 0 : movie.currentTime;
+  const current = movie.currentTime >= 16.61666 ? 0 : movie.currentTime;
   const next = steps.reduce((last, step, i) => current >= Number(step.dataset.start) ? i : last, 0);
   if (next === stageIndex) return;
   steps[stageIndex].setAttribute('aria-pressed', 'false');
@@ -72,7 +116,16 @@ if ('IntersectionObserver' in window) {
     playIfVisible();
   }).observe(movie);
 }
-controls.hidden = Boolean(movie.error);
+movie.addEventListener('loadedmetadata', () => {
+  controls.hidden = false;
+  playIfVisible();
+});
+loadBanner().catch(error => {
+  controls.hidden = true;
+  movie.removeAttribute('src');
+  movie.load();
+  console.error(error);
+});
 setPlayButton();
 
 // Native anchors handle the abstract. The citation link opens a shareable dialog.
