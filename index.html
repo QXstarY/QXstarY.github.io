@@ -130,6 +130,32 @@
         }
         .info-pill:hover { background-color: #dbeafe; }
 
+        .publication-project {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 32px;
+            padding: 0 12px;
+            border: 1px solid #d3e7fc;
+            border-radius: 999px;
+            background: #eff7ff;
+            color: #0063c4;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: color .2s, background-color .2s, border-color .2s;
+        }
+        .publication-project:hover {
+            background: #0071e3;
+            border-color: #0071e3;
+            color: white;
+        }
+        .publication-project:focus-visible { outline: 2px solid #0071e3; outline-offset: 3px; }
+        @media (max-width: 767px) {
+            .publication-actions .tag { font-size: 11px; letter-spacing: .01em; padding-inline: 7px; }
+            .publication-project { font-size: 12px; gap: 3px; padding-inline: 7px; }
+        }
+
         .pill {
             font-size: 12px; color: #6b7280; background-color: transparent;
             border: 1px solid #e5e7eb; padding: 4px 12px; border-radius: 9999px; font-weight: 500;
@@ -613,10 +639,16 @@
                     link.rel = 'noopener';
                     link.textContent = pub.linkLabel;
                     link.setAttribute('aria-label', pub.linkLabel + ' for ' + pub.title);
-                    link.className = 'py-1 text-xs md:text-sm font-medium text-[#0071e3] hover:underline';
+                    link.className = 'publication-project';
+                    link.insertAdjacentHTML('beforeend', `
+                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4 12 12 4M4.5 4H12v7.5"/>
+                        </svg>
+                    `);
                     link.addEventListener('click', event => event.stopPropagation());
                     const tag = item.querySelector('.tag');
-                    tag.parentElement.classList.add('flex', 'flex-wrap', 'items-center', 'justify-between', 'gap-1');
+                    tag.parentElement.classList.add('publication-actions', 'flex', 'flex-wrap', 'items-center', 'justify-between', 'gap-1');
                     tag.after(link);
                 }
                 pubContainer.appendChild(item);
