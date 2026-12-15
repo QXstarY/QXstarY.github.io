@@ -86,7 +86,7 @@
       <p class="correspondence"><span>*</span> Corresponding authors</p>
 
       <nav class="resources" aria-label="Paper resources">
-        <a href="#paper" aria-haspopup="dialog" aria-label="Paper" title="Read the paper abstract">
+        <a href="#abstract" title="Read the paper abstract">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8M8 17h6"/></svg>
           Paper
         </a>
@@ -100,16 +100,28 @@
         </a>
       </nav>
     </div>
+
+    <section class="abstract" id="paper" aria-labelledby="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p>
+        We address the problem of reconstructing 3D line segments and their associated 2D observation tracks from multi-view images with known camera poses.
+        Existing proposal-based methods rely heavily on cross-view line matches and sparse 3D points, often missing valid 3D lines or reconstructing them inaccurately in weakly textured or low-parallax regions.
+      </p>
+      <p>
+        We introduce <strong class="wordmark">Found<span>Line</span></strong>, a closed-loop framework that incorporates foundation-model priors into matching-based 3D line mapping.
+        FoundLine first integrates monocular depth, surface normals, segmentation regions, and sparse points to construct <strong>multi-view-consistent plane priors</strong>.
+        These priors provide complementary plane- and depth-induced line proposals, while geometric filtering and history-aware selection improve proposal reliability.
+      </p>
+      <p>
+        The resulting initial line map is then fed back to refine the planar structure through prior-assisted plane reconstruction and <strong>joint point-line-plane optimization</strong>.
+        Finally, the optimized planes and geometric associations are used to <strong>recover missing line structures and observations</strong>, which are fused with the optimized initial map.
+      </p>
+      <p>
+        Experiments show that FoundLine substantially <strong>improves reconstruction completeness</strong> while maintaining competitive accuracy and stable multi-view support across different detectors and geometric priors.
+      </p>
+    </section>
   </main>
 
-  <dialog id="paper" aria-labelledby="paper-title">
-    <form method="dialog"><button class="close" aria-label="Close paper">×</button></form>
-    <p class="label">AAAI 2027 &nbsp; / &nbsp; Main Technical Track</p>
-    <h2 id="paper-title">FoundLine: Closed-Loop 3D Line Mapping with Foundation-Model Priors</h2>
-    <h3>Abstract</h3>
-    <p class="abstract">We address the problem of reconstructing 3D line segments and their associated 2D observation tracks from multi-view images with known camera poses. Existing proposal-based methods rely heavily on cross-view line matches and sparse 3D points, often missing valid 3D lines or reconstructing them inaccurately in weakly textured or low-parallax regions. We introduce FoundLine, a closed-loop framework that incorporates foundation-model priors into matching-based 3D line mapping. FoundLine first integrates monocular depth, surface normals, segmentation regions, and sparse points to construct multi-view-consistent plane priors. These priors provide complementary plane- and depth-induced line proposals, while geometric filtering and history-aware selection improve proposal reliability. The resulting initial line map is then fed back to refine the planar structure through prior-assisted plane reconstruction and joint point-line-plane optimization. Finally, the optimized planes and geometric associations are used to recover missing line structures and observations, which are fused with the optimized initial map. Experiments show that FoundLine substantially improves reconstruction completeness while maintaining competitive accuracy and stable multi-view support across different detectors and geometric priors.</p>
-    <a class="action" href="#bibtex" aria-haspopup="dialog">Cite this paper</a>
-  </dialog>
   <dialog id="bibtex" aria-labelledby="cite-title">
     <form method="dialog"><button class="close" aria-label="Close citation">×</button></form>
     <h2 id="cite-title">BibTeX</h2>

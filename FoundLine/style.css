@@ -191,7 +191,44 @@ summary::-webkit-details-marker { display: none; }
 .resources a:hover, .action:hover { background: #23476a; border-color: #23476a; }
 .resources .citation:hover { background: #f5f9fc; border-color: #6f879d; }
 
-/* Resource dialogs stay out of the page's reading flow. */
+/* Abstract. The small registration marks echo the corners of the banner. */
+.abstract {
+  width: min(52rem, 100% - clamp(40px, 10vw, 96px));
+  margin: clamp(10px, 1.1vw, 20px) auto 0;
+  padding-bottom: clamp(44px, 6vw, 88px);
+  color: #30455a;
+  font-size: clamp(1rem, .93rem + .22vw, 1.125rem);
+  line-height: 1.75;
+  letter-spacing: -.009em;
+}
+.abstract, .abstract h2 { scroll-margin-top: 2rem; }
+.abstract h2 {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 30px);
+  color: var(--ink);
+  margin-bottom: clamp(20px, 2vw, 28px);
+  font-size: clamp(1.65rem, 2.4vw, 2.15rem);
+  line-height: 1.2;
+  letter-spacing: -.045em;
+}
+.abstract h2::before, .abstract h2::after {
+  content: "";
+  flex: 1;
+  height: 11px;
+  background:
+    linear-gradient(#9bacbb 0 0) right 5px center / 1px 11px no-repeat,
+    linear-gradient(#9bacbb 0 0) right center / 11px 1px no-repeat,
+    linear-gradient(var(--rule) 0 0) center / 100% 1px no-repeat;
+}
+.abstract h2::after { transform: scaleX(-1); }
+.abstract p { text-wrap: pretty; }
+.abstract p + p { margin-top: 1em; }
+.abstract strong { color: var(--ink); }
+.wordmark { letter-spacing: -.045em; }
+.wordmark span { color: var(--rust); }
+
+/* Citation dialog */
 body:has(dialog[open]) { overflow: hidden; }
 dialog {
   width: min(45rem, 92vw);
@@ -206,10 +243,7 @@ dialog {
 dialog::backdrop { background: #081b3080; backdrop-filter: blur(4px); }
 .close { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; font-size: 1.6rem; border-radius: 50%; }
 .close:hover { background: var(--mist); }
-.label { padding-right: 30px; margin-bottom: 12px; font-size: .875rem; color: var(--rust); font-weight: 700; }
-h2 { font-size: clamp(1.33rem, 3vw, 1.7rem); line-height: 1.26; letter-spacing: -.035em; text-wrap: balance; }
-h3 { margin: 24px 0 8px; }
-.abstract { color: var(--text); line-height: 1.65; }
+dialog h2 { font-size: clamp(1.33rem, 3vw, 1.7rem); line-height: 1.26; letter-spacing: -.035em; }
 pre { background: var(--mist); padding: 18px; border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; margin: 22px 0 0; font-size: .91rem; }
 .action { margin-top: 24px; font-size: .9375rem; }
 

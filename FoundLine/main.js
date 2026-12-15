@@ -75,7 +75,7 @@ if ('IntersectionObserver' in window) {
 controls.hidden = Boolean(movie.error);
 setPlayButton();
 
-// Keep the two resource URLs shareable without adding sections under the banner.
+// Native anchors handle the abstract. The citation link opens a shareable dialog.
 const dialogs = [...document.querySelectorAll('dialog')];
 function showResource() {
   const target = dialogs.find(dialog => '#' + dialog.id === location.hash);
